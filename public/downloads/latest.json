@@ -1,11 +1,11 @@
 {
-  "version": "1.0.0",
-  "notes": "Quick tour, lyric click, seek crossfade and playback fixes, app icon installer",
-  "pub_date": "2026-12-24T02:36:45.656Z",
+  "version": "1.0.1",
+  "notes": "Automate release publishing and auto-install client updates",
+  "pub_date": "2026-12-24T04:59:53.693Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTVHNQeStmYWZRZmhVenJMeHh2bjdkOEI3THAwUDdGRkRVMC8rRnZIQXlHYVRObldQS1Z0RkphYUxVUGhTUEVRMjFEeVlpL3E2Z05KRUJsTmNNSGNwbWo3SzNBRmxtWkFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDc5ODAwCWZpbGU6TGFndSBNdXNpYyBQbGF5ZXJfMS4wLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4wClluMlJJOE9JSDRDR1dmNlU5NlNXaWgzdDBoYTdZT01BK2lzUFo1RHBGdnpSa1JPZUZOVzhZT09zWG04MGUybTRacmo5TmlRUzdCb1laa2NjT1g4TkNBPT0K",
-      "url": "https://lagu.yzedeka.com/downloads/Lagu%20Music%20Player_1.0.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTVHNQeStmYWZRZnFEd01UY2MxcUNmTVU5Qmt0eitvVFRMOFN1THdJa1RLL3J5cnVsYnhZWjhlY1NYQ3lJQ1Z4czhKOVZtNEFNNjRuWWlweHRMZEhFcW5GcFNpTlVmVHdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDg4MzkzCWZpbGU6TGFndSBNdXNpYyBQbGF5ZXJfMS4wLjFfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4xClE1ZHZkSThWRUdVZWF4UlFoSTBpVm0yQzl1V01BUlhNbWlMZDBNZEtyK2RaSVRiZ05hMnpyUGRWZlVxYTBUSEQvZjB4ZkEzdy9nNGJmRVlpeFZ3V0JBPT0K",
+      "url": "https://raw.githubusercontent.com/JetArndt/lagusite/main/public/downloads/Lagu%20Music%20Player_1.0.1_x64-setup.exe"
     }
   }
 }
