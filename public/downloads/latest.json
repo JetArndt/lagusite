@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "notes": "Initial Tauri release",
+  "pub_date": "2026-12-24T01:06:07.080Z",
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVTVHNQeStmYWZRZmpZYndaeXdoOEg2V1JvTFFLNXM1ajdDcjl5TGtHSC9mbVljSmpmaTdoSkFKZVVxYnZFeDdHSVUvY1pzRUUwS1VnY1BOUUUxNUt6QmQzSXVOL3VnN1FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDc0MzMyCWZpbGU6TGFndSBNdXNpYyBQbGF5ZXJfMS4wLjBfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjEuMC4wCkdBSjRndUpmdXg5WFY4aHVGQ3lhR3psZml6WWZxY3VoeUIxbWdBak9kdHhKTi9LQmttUjRhRFJkbmdScm81a2dRcDZXT0tCc0JKdjV5eHVIcHVFWkNRPT0K",
+      "url": "https://lagu.yzedeka.com/downloads/Lagu%20Music%20Player_1.0.0_x64-setup.exe"
+    }
+  }
+}

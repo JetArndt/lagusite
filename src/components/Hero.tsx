@@ -1,11 +1,12 @@
 import { useMemo } from 'react'
-import { OS_LABEL, detectOs } from '@/config'
+import { OS_LABEL, WINDOWS_DOWNLOAD_URL, detectOs } from '@/config'
 import { AppleIcon, DownloadIcon, LinuxIcon, WindowsIcon } from '@/icons'
 import meshGradient from '@/assets/mesh-gradient.webp'
 
 export function Hero() {
   const os = useMemo(detectOs, [])
   const osLabel = OS_LABEL[os]
+  const windows = os === 'windows'
 
   return (
     <header className="hero">
@@ -23,11 +24,15 @@ export function Hero() {
         </p>
 
         <div className="hero__actions">
-          <a className="btn btn--primary btn--lg" href="#/download">
+          <a
+            className="btn btn--primary btn--lg"
+            href={windows ? WINDOWS_DOWNLOAD_URL : '#/download'}
+            download={windows || undefined}
+          >
             <DownloadIcon size={19} />
             <span className="btn__stack">
               <span>Download for {osLabel}</span>
-              <small>Coming soon</small>
+              <small>{windows ? 'Installer (x64)' : 'Coming soon'}</small>
             </span>
           </a>
         </div>

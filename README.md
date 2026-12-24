@@ -28,7 +28,7 @@ The site is a single static page with a small hash router:
 | Route | Page |
 | --- | --- |
 | `#/` | Home: hero, image tour, features, shortcuts, download CTA, FAQ |
-| `#/download` | Download page with platform cards marked "coming soon" (no installers yet) |
+| `#/download` | Download page: Windows r1.0 installer available, macOS/Linux coming soon |
 | `#/linux` | Same as `#/download` |
 | `#/docs` | Documentation (rendered from `docs/`) |
 
@@ -70,7 +70,7 @@ src/
     Shortcuts.tsx       default keybindings + fixed controls
     DownloadCta.tsx     closing "coming soon" call-to-action
     Faq.tsx             frequently asked questions
-    Downloads.tsx       download page (buttons held for r1.0)
+    Downloads.tsx       download page with Windows installer link
     Docs.tsx            Markdown documentation reader
     Footer.tsx          brand, links and version
   lib/                  router, docs loader, markdown renderer, scroll helper

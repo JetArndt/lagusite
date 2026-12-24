@@ -5,3 +5,10 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/downloads/latest.json
+  Cache-Control: public, max-age=60, must-revalidate
+
+/downloads/*.exe
+  Cache-Control: public, max-age=31536000, immutable
+
