@@ -9,6 +9,7 @@ import shortcutsMd from '../../docs/shortcuts.md?raw'
 import dataMd from '../../docs/data-and-storage.md?raw'
 import architectureMd from '../../docs/architecture.md?raw'
 import buildingMd from '../../docs/building-and-packaging.md?raw'
+import platformPlanMd from '../../docs/platform-support-plan.md?raw'
 import limitationsMd from '../../docs/limitations.md?raw'
 import maintenanceMd from '../../docs/maintenance.md?raw'
 
@@ -83,8 +84,14 @@ export const DOCS: Doc[] = [
   {
     slug: 'building-and-packaging',
     title: 'Building & Packaging',
-    summary: 'AppImage, deb, rpm, Flatpak, exe, app and the APK plan.',
+    summary: 'Tauri builds, installers, update manifest and release scripts.',
     markdown: buildingMd
+  },
+  {
+    slug: 'platform-support-plan',
+    title: 'Platform Support Plan',
+    summary: 'macOS app, Linux deb and AUR packaging plan.',
+    markdown: platformPlanMd
   },
   {
     slug: 'limitations',

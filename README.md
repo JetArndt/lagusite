@@ -1,77 +1,152 @@
-# Lagu website
+<p align="center">
+  <img src="Branding/lagu-icon.png" alt="Lagu app icon" width="96" />
+</p>
 
-Marketing site for **Lagu Music Player r1.0**, a lightweight, local-first
-desktop music player. Built with Vite + React + TypeScript and deployed as a
-static site on **Cloudflare Pages**.
+<h1 align="center">Lagu Music Player</h1>
 
-This is the standalone site repository. The desktop app lives at
-[JetArndt/lagu](https://github.com/JetArndt/lagu).
+<p align="center">
+  A lightweight, local-first desktop music player for the music you already own.
+</p>
 
-## Stack
+<p align="center">
+  <strong>r1.0 in development</strong> · Windows · macOS · Linux
+</p>
 
-- **Vite + React + TypeScript**
-- Reuses the app's updated branding: the colour note mark (`note-color.png`)
-  in the header/footer, white wordmark (`lagu-wordmark.png`), gradient app
-  icon/favicon (`Branding/lagu-icon.png`), the `mesh-gradient.webp` hero
-  backdrop (optimised from `Branding/mesh-gradient.png`) and `og-image.png`
-  social card (from `Branding/lagu-frame.png`), plus the Inter typeface and
-  Material Symbols icon font.
-- **Docs are rendered from `docs/` in this repository**: a local copy of the
-  app documentation, so the site is self-contained.
-- **Screenshots** in `public/screenshots/` are real 2560 × 1440 captures from
-  the r1.0 app.
+![Lagu Now Playing screen](https://raw.githubusercontent.com/JetArndt/lagusite/main/public/screenshots/now-playing.png)
 
-## Routes
+Lagu is a desktop player for your own music library. Add folders from your disk and Lagu turns them into a clean, fast player with a focused Now Playing screen, artwork-driven colours, a real queue, playlists and synced lyrics. No streaming, no accounts, no cloud.
 
-The site is a single static page with a small hash router:
+## Status
 
-| Route | Page |
+- **r1.0 is in development.** The signed Windows installer is available on the website; macOS and Linux builds are still on the way.
+- Local files only. There is no downloader, no YouTube/yt-dlp, no remote stream URLs and no Discord integration.
+- Works fully offline. Optional online lookups for missing cover art, missing metadata and lyrics can be turned off in Settings.
+
+## Features
+
+- **Local library**: add folders from your disk and browse by Songs, Albums, Artists, Playlists and Folders. Your files are never moved, renamed or rewritten.
+- **Now Playing**: a rounded album cover or an optional spinning vinyl disc, artwork-derived accent colours, a spectrum visualizer and a gradient timeline.
+- **Live search**: the search button grows into a search field with live results for songs, albums, artists and playlists.
+- **Playback**: play/pause, previous/next, seek, volume, shuffle, repeat, crossfade, 8D audio and an editable queue.
+- **Music videos**: MP4, MOV and M4V files are scanned and receive metadata like songs. A video button appears next to Queue when the current track is a video; the video plays in place of the cover on Now Playing, lyrics can be shown underneath it at the same time, and fullscreen fills the screen with the video.
+- **Playlists**: custom covers or a 2x2 mosaic from the first four tracks, plus an optional playlists sidebar.
+- **Lyrics**: synced LRC and word-by-word Enhanced LRC, sidecar and embedded lyrics, `.lrc` import, per-track offsets and optional LRCLIB lookup.
+- **Themes and layout**: Black, Dark, Grey and Light themes, artwork or fixed accent colour, adjustable corner radius, density, font, zoom and performance mode.
+- **Metadata discovery**: a Rust module fills missing artist, album, year, genre and track details from iTunes/Deezer, using song length to reject wrong versions and picking the most popular song when a file only has a title. Fill-only by default, saved as overrides.
+- **Keybinds**: every app action can be rebound in Settings -> Keybinds.
+- **Quick tour**: a five-step guided tour appears on the first launch after install and highlights adding music, the player bar, search and settings.
+- **Rust core**: album grouping, queue state transitions, artwork palette extraction, the vinyl record cover3d spec, online metadata matching, LRC/Enhanced LRC parsing, LRCLIB and cover-art scoring, filename/folder-art inference, catalog building and media protocol helpers run in a zero-dependency Rust crate compiled to WebAssembly for the renderer and linked natively by the Tauri backend.
+
+## Keyboard shortcuts
+
+Press `?` inside the app to see your current bindings. Rebinding is available in Settings -> Keybinds.
+
+| Action | Default |
 | --- | --- |
-| `#/` | Home: hero, image tour, features, shortcuts, download CTA, FAQ |
-| `#/download` | Download page: Windows r1.0 installer available, macOS/Linux coming soon |
-| `#/linux` | Same as `#/download` |
-| `#/docs` | Documentation (rendered from `docs/`) |
+| Play / pause | `Space` |
+| Next track | `N` |
+| Previous track | `P` |
+| Mute / unmute | `M` |
+| Toggle shuffle | `S` |
+| Cycle repeat mode | `R` |
+| Show / hide lyrics | `L` |
+| Show / hide queue | `Q` |
+| Toggle library view | `B` |
+| Toggle playlists sidebar | `V` |
+| Fullscreen | `F` |
+| Go to Now Playing | `0` |
+| Library (Songs) | `1` |
+| Albums | `2` |
+| Artists | `3` |
+| Folders | `4` |
+| Show / hide shortcut help | `?` |
 
-## Develop
+Fixed controls:
+
+| Action | Keys |
+| --- | --- |
+| Seek back / forward 5 seconds | `←` / `→` |
+| Volume up / down | `↑` / `↓` |
+| Previous / next track | `Ctrl + ←` / `Ctrl + →` |
+| Open Settings | `Ctrl + ,` |
+| Zoom in / out | `Ctrl + =` / `Ctrl + -` |
+| Reset zoom | `Ctrl + 0` |
+| Close overlay / exit fullscreen | `Esc` |
+
+## Tech stack
+
+- **Desktop shell**: Tauri 2 with a Rust backend in `src-tauri/` and a React renderer. Settings, queue persistence, library folder management, scanning and filesystem watching (tags, embedded/folder artwork), online artwork/metadata/lyrics lookup, metadata edits, hidden tracks, cover pickers, pins, playlists, artist bios, cached artwork and media serving, local and embedded lyrics, playback, single-instance OS open-with, trash, zoom, data folder opener, window fullscreen, signed auto-updates and native packaging are all implemented in Tauri.
+- **UI**: React 19 and TypeScript, with Material Symbols icons and the Inter typeface.
+- **Rust core**: zero-dependency crate in `rust/lagu-core`, compiled to `wasm32-unknown-unknown` for the renderer and linked natively by the Tauri backend. Discovery, lyrics, cover-art matching, queue state, filename inference, catalog building, vinyl spec and protocol helpers keep their logic in Rust.
+- **Audio**: HTMLAudioElement playback through a Web Audio graph for crossfade, 8D audio and the visualizer. Local files stream through Tauri's range-capable asset protocol.
+- **Metadata**: `lofty` in the Rust backend reads tags, embedded artwork, embedded lyrics and duration; folder covers are discovered through the shared Rust helpers.
+- **Website**: Vite and React in a separate repository, [JetArndt/lagusite](https://github.com/JetArndt/lagusite).
+
+## Getting started
+
+Requirements: Node.js 22+, npm and Rust 1.90+ with the Tauri platform prerequisites (MSVC Build Tools and Windows SDK on Windows plus WebView2, or WebKitGTK and related packages on Linux).
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173 (or --port 5174 if the app dev server is running)
-npm run build      # static site into dist/
-npm run typecheck  # TypeScript check
+npm run dev          # start the Tauri app from source
+npm run build        # build the renderer bundle into out/tauri-renderer
+npm run typecheck    # TypeScript checks
+npm test             # WASM smoke tests
+npm run build:wasm   # rebuild the Rust/WASM core (requires wasm32-unknown-unknown)
+npm run dist         # build native bundles and signed updater artifacts for this platform
+npm run dist:win     # Windows NSIS installer plus .sig
+npm run dist:linux   # Linux AppImage, deb and rpm
+npm run dist:mac     # macOS app and dmg
 ```
 
-## Deploy to Cloudflare Pages
+Tauri packaging needs the updater signing key in `TAURI_SIGNING_PRIVATE_KEY` (path or key contents). See [Building & Packaging](docs/building-and-packaging.md) for prerequisites, bundle outputs and the update manifest format.
 
-Build command `npm run build`, output directory `dist`. No Pages Functions or
-bindings are required. The site is fully static.
-
-## Structure
+## Project structure
 
 ```
-index.html
-docs/                  Markdown documentation rendered by the docs reader
-public/
-  favicon.png           gradient app icon
-  og-image.png          social card from Branding/lagu-frame.png
-  screenshots/          2560 × 1440 captures from the r1.0 app
 src/
-  App.tsx               hash routes (home / download / docs)
-  releases.ts           app name and version label (r1.0)
-  config.ts             repo, sponsor and OS helpers
-  styles.css            site design system
-  icons/                Material Symbols wrappers
-  assets/               colour note mark, wordmark, mesh-gradient backdrop
-  components/
-    Nav.tsx             sticky header with the brand centred
-    Hero.tsx            headline, download CTA, Now Playing capture
-    Showcase.tsx        auto-advancing tour of real app screenshots
-    Features.tsx        feature grid
-    Shortcuts.tsx       default keybindings + fixed controls
-    DownloadCta.tsx     closing "coming soon" call-to-action
-    Faq.tsx             frequently asked questions
-    Downloads.tsx       download page with Windows installer link
-    Docs.tsx            Markdown documentation reader
-    Footer.tsx          brand, links and version
-  lib/                  router, docs loader, markdown renderer, scroll helper
+  renderer/src/  React UI, player engine, hooks, theme, Tauri API adapter and WASM bridge
+  shared/        shared types, typed API contract, media helpers and keybind definitions
+rust/lagu-core/  zero-dependency Rust crate compiled to WebAssembly and linked by the backend
+src-tauri/src/   Tauri 2 Rust backend: store, library scan, watcher, online lookups, updater and commands
+src-tauri/       Tauri config, capabilities, bundle metadata and updater signing public key
+docs/            Markdown documentation (the website repository renders a copy of these)
+Branding/        gradient app icon, colour note mark, wordmark, frame and mesh-gradient assets
+scripts/         WASM, icon subset and smoke-test scripts
 ```
+
+## Data and privacy
+
+- Everything is stored in your own `~/Lagu` folder: `settings.json`, `library.json`, `metadata.json`, `lyrics/` and `artwork/`. The Data folder row in Settings opens it directly.
+- Metadata edits and discovered metadata, covers and lyric offsets are stored as overrides. Your audio files are never modified.
+- No accounts, no telemetry and no cloud sync.
+- Network access is limited to optional cover/artist image and metadata lookups (iTunes Search / Deezer), optional lyrics lookups (LRCLIB) and update checks in packaged builds.
+
+## Website
+
+The marketing site and docs reader live in a separate repository: [JetArndt/lagusite](https://github.com/JetArndt/lagusite). It uses real 2560 x 1440 captures from the app and keeps its own copy of the docs.
+
+## Documentation
+
+| Guide | Contents |
+| --- | --- |
+| [Overview](docs/index.md) | What Lagu is and how the docs are laid out |
+| [Getting Started](docs/getting-started.md) | Install, run and build from source |
+| [Features](docs/features.md) | Everything the player can do |
+| [Library & Metadata](docs/library-and-metadata.md) | Scanning, tags, artwork and editing |
+| [Playback](docs/playback.md) | Now Playing, the bottom bar, queue, crossfade and 8D audio |
+| [Lyrics](docs/lyrics.md) | LRC, Enhanced LRC, offsets and online lookup |
+| [Customization](docs/customization.md) | Themes, settings and appearance |
+| [Keyboard Shortcuts](docs/shortcuts.md) | Every shortcut in one table |
+| [Data & Storage](docs/data-and-storage.md) | The `~/Lagu` folder and its files |
+| [Architecture](docs/architecture.md) | How the app and Rust/WASM core fit together |
+| [Building & Packaging](docs/building-and-packaging.md) | Tauri builds, installers and updates |
+| [Platform Support Plan](docs/platform-support-plan.md) | macOS, Linux deb and AUR plan |
+| [Limitations](docs/limitations.md) | Formats, platform notes and scope |
+
+## Links
+
+- Repository: https://github.com/JetArndt/lagu
+- Website: https://lagu.yzedeka.com
+- Sponsor: https://github.com/sponsors/JetArndt
+- License: PolyForm Noncommercial 1.0.0
